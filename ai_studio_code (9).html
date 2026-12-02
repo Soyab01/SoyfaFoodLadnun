@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VLONA.UE — UAE Modest Haute Couture | Dubai</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Naskh+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. UAE HAUTE COUTURE DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-noir: #040d09;
+      --bg-emerald: #081c14;
+      --bg-card: #071610;
+      --text-ivory: #f7f2e8;
+      --text-muted: #9eb0a6;
+      --gold: #d4af72;
+      --gold-bright: #ebd09e;
+      --gold-border: rgba(212, 175, 114, 0.34);
+      --hairline: rgba(247, 242, 232, 0.1);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-arabic: 'Noto Naskh Arabic', serif;
+      --font-mono: 'Space Mono', monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-noir);
+      color: var(--text-ivory);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      cursor: none;
+    }
+
+    html[dir="rtl"] body { font-family: var(--font-arabic); }
+
+    /* Subtle Couture Film Grain */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection { background: var(--gold); color: var(--bg-noir); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; color: inherit; cursor: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .container { width: min(1400px, 92%); margin: 0 auto; }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    html[dir="rtl"] .kicker { font-family: var(--font-arabic); letter-spacing: 0; font-size: 0.85rem; }
+
+    /* ==========================================================================
+       2. CUSTOM MAGNETIC CURSOR (Desktop)
+       ========================================================================== */
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+    .cursor-ring {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(212, 175, 114, 0.52);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em;
+      color: var(--bg-noir);
+      transition: width 0.35s var(--ease), height 0.35s var(--ease), background 0.3s ease;
+    }
+
+    .cursor-ring.active { width: 76px; height: 76px; background: rgba(212, 175, 114, 0.94); border-color: var(--gold); }
+
+    @media (hover: none), (max-width: 960px) {
+      body, button, a { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    /* ==========================================================================
+       3. LUXURY PRELOADER CURTAIN
+       ========================================================================== */
+    .preloader {
+      position: fixed; inset: 0;
+      background: #030906;
+      z-index: 10000;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1.2rem;
+      transition: transform 1s var(--ease);
+    }
+
+    .preloader.hide { transform: translateY(-100%); pointer-events: none; }
+
+    .preloader-crest {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      letter-spacing: 0.3em; font-weight: 300;
+    }
+
+    .preloader-bar {
+      width: 200px; height: 1px;
+      background: rgba(255,255,255,0.12);
+      position: relative; overflow: hidden;
+    }
+
+    .preloader-fill {
+      position: absolute; left: 0; top: 0; height: 100%; width: 0%;
+      background: var(--gold);
+      transition: width 0.2s linear;
+    }
+
+    /* ==========================================================================
+       4. CLEAN FLOATING HEADER (No Top Note)
+       ========================================================================== */
+    header.navbar {
+      position: sticky; top: 0; z-index: 500;
+      background: rgba(4, 13, 9, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 1.05rem 0;
+      transition: padding 0.35s ease, background 0.35s ease;
+    }
+
+    header.navbar.scrolled {
+      background: rgba(4, 13, 9, 0.92);
+      padding: 0.8rem 0;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+    .nav-links a {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      position: relative; padding-bottom: 4px; transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 100%; height: 1px; background: var(--gold);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .brand-logo {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 400; letter-spacing: 0.28em; line-height: 1.1;
+    }
+
+    .brand-logo small {
+      display: block; font-family: var(--font-mono);
+      font-size: 0.48rem; letter-spacing: 0.38em;
+      color: var(--gold); margin-top: 2px;
+    }
+
+    .nav-actions { display: flex; justify-content: flex-end; align-items: center; gap: 0.65rem; }
+
+    .lang-btn {
+      border: 1px solid var(--hairline);
+      padding: 0.45rem 0.8rem; min-height: 40px;
+      font-size: 0.68rem; letter-spacing: 0.1em; color: var(--gold);
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn:hover { border-color: var(--gold); background: rgba(212,175,114,0.1); }
+
+    .bag-btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.45rem 0.95rem; min-height: 40px;
+      border: 1px solid var(--gold-border);
+      font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .bag-btn:hover { background: var(--gold); color: var(--bg-noir); }
+
+    .bag-badge {
+      background: var(--gold); color: var(--bg-noir);
+      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600;
+      padding: 0.06rem 0.42rem; border-radius: 99px;
+    }
+
+    .bag-btn:hover .bag-badge { background: var(--bg-noir); color: var(--gold); }
+
+    .menu-btn {
+      display: none; align-items: center;
+      font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; min-height: 44px;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed; inset: 0;
+      background: rgba(4, 13, 9, 0.98);
+      backdrop-filter: blur(22px);
+      z-index: 980;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1.8rem;
+      transform: translateX(-100%);
+      transition: transform 0.5s var(--ease);
+    }
+
+    html[dir="rtl"] .mobile-drawer { transform: translateX(100%); }
+    .mobile-drawer.open { transform: translateX(0) !important; }
+
+    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 1.3rem; }
+    .mobile-nav-list a {
+      font-family: var(--font-serif); font-size: 2.1rem;
+      display: flex; justify-content: space-between;
+      border-bottom: 1px solid var(--hairline); padding-bottom: 0.75rem;
+    }
+
+    /* ==========================================================================
+       5. HERO CINEMATIC SHOWCASE
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex; align-items: flex-end;
+      padding: 3.5rem 0 4.8rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img {
+      object-position: center 18%;
+      filter: brightness(0.62) contrast(1.06);
+      animation: heroZoom 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.09); }
+    }
+
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(4,13,9,0.42) 0%, rgba(4,13,9,0.16) 40%, rgba(4,13,9,0.95) 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.3fr 0.9fr;
+      gap: 2.8rem; align-items: end;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6.5vw, 6.1rem);
+      font-weight: 300; line-height: 0.96;
+    }
+
+    html[dir="rtl"] .hero-title { font-family: var(--font-arabic); line-height: 1.25; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .line-mask { overflow: hidden; display: block; }
+    .line-mask > span {
+      display: block; transform: translateY(112%);
+      transition: transform 1.15s var(--ease);
+    }
+    .hero.ready .line-mask > span { transform: translateY(0); }
+
+    .hero-aside {
+      border-inline-start: 1px solid var(--gold-border);
+      padding-inline-start: 2rem;
+      display: flex; flex-direction: column; gap: 1.4rem;
+    }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+      padding: 0.95rem 1.9rem; min-height: 48px;
+      background: var(--gold); color: var(--bg-noir);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      transition: transform 0.3s var(--ease), background 0.3s ease;
+    }
+
+    .btn-gold:hover { background: var(--gold-bright); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+      padding: 0.95rem 1.7rem; min-height: 48px;
+      border: 1px solid rgba(247, 242, 232, 0.34); color: var(--text-ivory);
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ==========================================================================
+       6. INFINITE MARQUEE TICKER SLIDER (Restored from First Design)
+       ========================================================================== */
+    .marquee-strip {
+      background: var(--bg-emerald);
+      border-bottom: 1px solid var(--hairline);
+      padding: 1.05rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex; align-items: center; gap: 2.8rem;
+      animation: marqueeRun 30s linear infinite;
+    }
+
+    .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 2.8rem;
+      font-family: var(--font-serif); font-size: 1.15rem;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted);
+    }
+
+    .marquee-item i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); display: inline-block; }
+
+    @keyframes marqueeRun {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       7. FEATURED CAMPAIGN CAROUSEL SLIDER (Premium UI/UX Motion)
+       ========================================================================== */
+    .section-pad { padding: clamp(3.6rem, 7vw, 6.5rem) 0; }
+
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1.4rem;
+      padding-bottom: 1.5rem; margin-bottom: 2.4rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      font-weight: 300; line-height: 1.05;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .campaign-slider {
+      position: relative;
+      border: 1px solid var(--gold-border);
+      background: var(--bg-emerald);
+      overflow: hidden;
+    }
+
+    .slides-wrapper {
+      display: flex;
+      transition: transform 0.85s var(--ease);
+    }
+
+    .campaign-slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      min-height: 490px;
+    }
+
+    .slide-visual {
+      position: relative;
+      height: 100%;
+      min-height: 490px;
+      overflow: hidden;
+    }
+
+    .slide-visual img {
+      object-position: center 15%;
+      transition: transform 1.4s var(--ease);
+    }
+
+    .campaign-slide.active .slide-visual img { transform: scale(1.04); }
+
+    .slide-copy {
+      padding: clamp(2rem, 4vw, 4rem);
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+
+    .slider-controls {
+      position: absolute;
+      bottom: 1.5rem; right: 1.8rem;
+      z-index: 10;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    html[dir="rtl"] .slider-controls { right: auto; left: 1.8rem; }
+
+    .slider-arrow {
+      width: 42px; height: 42px;
+      border: 1px solid var(--gold-border);
+      background: rgba(4, 13, 9, 0.78);
+      backdrop-filter: blur(8px);
+      display: grid; place-items: center;
+      color: var(--gold); font-size: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .slider-arrow:hover { background: var(--gold); color: var(--bg-noir); }
+
+    .slider-dots { display: flex; gap: 0.45rem; }
+
+    .s-dot {
+      width: 22px; height: 2px;
+      background: rgba(247, 242, 232, 0.25);
+      transition: all 0.35s ease;
+    }
+
+    .s-dot.active { width: 38px; background: var(--gold); }
+
+    /* ==========================================================================
+       8. PERFECTLY ALIGNED COUTURE ITEM LIST
+       ========================================================================== */
+    .filter-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 2.2rem;
+    }
+
+    .filter-pills {
+      display: flex; gap: 0.55rem;
+      overflow-x: auto; scrollbar-width: none; max-width: 100%;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      white-space: nowrap;
+      padding: 0.62rem 1.25rem; min-height: 40px;
+      border: 1px solid var(--hairline);
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--bg-noir); font-weight: 600;
+    }
+
+    .sort-select {
+      background: var(--bg-emerald); color: var(--text-ivory);
+      border: 1px solid var(--hairline);
+      padding: 0.55rem 0.9rem; min-height: 40px;
+      font-family: var(--font-mono); font-size: 0.65rem; outline: none;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem 1.6rem;
+      align-items: stretch;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: border-color 0.35s ease, transform 0.45s var(--ease);
+    }
+
+    .product-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-4px);
+    }
+
+    .media-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--bg-emerald);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .media-frame img {
+      position: absolute; inset: 0;
+      object-position: center 15%;
+      transition: transform 0.9s var(--ease), opacity 0.45s ease;
+    }
+
+    .media-frame img.alt-img { opacity: 0; }
+    .product-card:hover .media-frame img.main-img { transform: scale(1.05); }
+    .product-card:hover .media-frame img.alt-img { opacity: 1; transform: scale(1.05); }
+
+    .card-badges {
+      position: absolute; top: 0.85rem; left: 0.85rem; right: 0.85rem;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 4; pointer-events: none;
+    }
+
+    .badge-pill {
+      background: rgba(4, 13, 9, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-border);
+      padding: 0.28rem 0.65rem;
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+    }
+
+    .wish-btn {
+      pointer-events: auto;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(4, 13, 9, 0.8);
+      border: 1px solid var(--hairline);
+      display: grid; place-items: center; font-size: 0.95rem;
+      transition: all 0.25s ease;
+    }
+
+    .wish-btn.active, .wish-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .swap-chip {
+      position: absolute; bottom: 0.75rem; right: 0.75rem; z-index: 4;
+      background: rgba(4, 13, 9, 0.82);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 0.28rem 0.55rem;
+      font-family: var(--font-mono); font-size: 0.54rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    /* STRICT ALIGNMENT FIX: Fixed heights + margin-top: auto footer */
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      height: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .meta-sku {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .meta-fabric {
+      font-size: 0.68rem;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 400;
+      line-height: 1.24;
+      min-height: 3.42rem; /* Exact 2-line height lock */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      min-height: 2.32rem; /* Exact 2-line height lock */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-bottom {
+      margin-top: auto; /* Locks price, sizes & buttons identically across all cards */
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    .price-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--hairline);
+      height: 2.1rem;
+    }
+
+    .aed-price { font-family: var(--font-mono); font-size: 0.92rem; color: var(--gold-bright); white-space: nowrap; }
+    .tabby-note { font-size: 0.66rem; color: var(--text-muted); white-space: nowrap; }
+
+    .size-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 32px;
+    }
+
+    .size-label { font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; white-space: nowrap; }
+    .size-pills { display: flex; gap: 0.3rem; }
+
+    .sz-btn {
+      min-width: 30px; height: 30px; padding: 0 0.4rem;
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .sz-btn.selected, .sz-btn:hover {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--bg-noir); font-weight: 600;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 0.55rem;
+    }
+
+    .btn-add {
+      height: 44px;
+      background: var(--gold); color: var(--bg-noir);
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background 0.25s ease;
+    }
+
+    .btn-add:hover { background: var(--gold-bright); }
+
+    .btn-detail {
+      height: 44px;
+      border: 1px solid var(--gold-border);
+      font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .btn-detail:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ==========================================================================
+       9. REELS / MOTION LOOKBOOK GRID (@vloza.ae)
+       ========================================================================== */
+    .lookbook-band {
+      background: var(--bg-emerald);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.3rem;
+    }
+
+    .reel-card {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      background: var(--bg-noir);
+    }
+
+    .reel-card img {
+      object-position: center 15%;
+      filter: brightness(0.82);
+      transition: transform 0.9s var(--ease);
+    }
+
+    .reel-card:hover img { transform: scale(1.06); }
+
+    .reel-overlay {
+      position: absolute; inset: 0;
+      padding: 1.2rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, transparent 45%, rgba(4,13,9,0.92) 100%);
+    }
+
+    .play-pill {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(4,13,9,0.65);
+      display: grid; place-items: center; font-size: 0.7rem;
+    }
+
+    /* ==========================================================================
+       10. BAG DRAWER, QUICK VIEW & FOOTER
+       ========================================================================== */
+    .backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+      z-index: 900; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .bag-drawer {
+      position: fixed; top: 0; right: 0;
+      height: 100%; width: min(440px, 100%);
+      background: #06140e;
+      border-inline-start: 1px solid var(--gold-border);
+      z-index: 950; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.45s var(--ease);
+    }
+    html[dir="rtl"] .bag-drawer { right: auto; left: 0; transform: translateX(-100%); }
+    .bag-drawer.open { transform: translateX(0) !important; }
+
+    .qv-modal {
+      position: fixed; top: 50%; left: 50%;
+      transform: translate(-50%, -46%) scale(0.96);
+      width: min(880px, 94%); max-height: 90vh; overflow-y: auto;
+      background: #071610; border: 1px solid var(--gold-border);
+      z-index: 960; display: grid; grid-template-columns: 1fr 1fr;
+      opacity: 0; pointer-events: none; transition: all 0.35s var(--ease);
+    }
+    .qv-modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+
+    .mobile-dock {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 450;
+      background: rgba(4, 13, 9, 0.95); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--gold-border);
+      padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+      grid-template-columns: 1fr 1fr auto; gap: 0.55rem;
+    }
+
+    .toast {
+      position: fixed; bottom: 5rem; left: 50%;
+      transform: translate(-50%, 140%);
+      background: #071610; border: 1px solid var(--gold);
+      padding: 0.8rem 1.4rem;
+      font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em;
+      text-transform: uppercase; z-index: 1200;
+      transition: transform 0.4s var(--ease); white-space: nowrap;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    footer { background: #030906; border-top: 1px solid var(--hairline); padding: 4.5rem 0 5.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+    .footer-mark {
+      font-family: var(--font-serif); font-size: clamp(3.6rem, 15vw, 11.5rem);
+      font-weight: 300; letter-spacing: 0.14em; text-align: center;
+      color: rgba(247, 242, 232, 0.045); margin: 2rem 0 1rem; user-select: none;
+    }
+
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .reels-grid { grid-template-columns: repeat(2, 1fr); }
+      .campaign-slide { grid-template-columns: 1fr; }
+      .slide-visual { min-height: 360px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .nav-grid { grid-template-columns: auto 1fr auto; }
+      .hero { min-height: 80vh; padding: 2.5rem 0 3.5rem; }
+      .hero-content { grid-template-columns: 1fr; gap: 1.6rem; }
+      .hero-aside { border-inline-start: none; padding-inline-start: 0; border-top: 1px solid var(--gold-border); padding-top: 1.2rem; }
+      .product-grid { grid-template-columns: 1fr; }
+      .qv-modal { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .mobile-dock { display: grid; }
+      footer { padding-bottom: 6.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <input type="file" id="photoUploader" accept="image/*" style="display:none;" />
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-crest">VLONA.UE</div>
+    <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
+  </div>
+
+  <!-- Clean Floating Header (No Delivery Note Above) -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-grid">
+      <button class="menu-btn" id="openMenuBtn">&#9776; <span data-i18n="menu">Menu</span></button>
+
+      <ul class="nav-links">
+        <li><a href="#slider" data-i18n="navLookbook" data-cursor="VIEW">Lookbook</a></li>
+        <li><a href="#collection" data-i18n="navCollection" data-cursor="SHOP">Collection</a></li>
+        <li><a href="#reels" data-i18n="navReels" data-cursor="PLAY">Reels</a></li>
+        <li><a href="#concierge" data-i18n="navConcierge" data-cursor="UAE">Concierge</a></li>
+      </ul>
+
+      <a href="#" class="brand-logo">
+        VLONA.UE
+        <small data-i18n="brandSub">DUBAI ATELIER</small>
+      </a>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggleBtn">العربية</button>
+        <button class="bag-btn" id="openBagBtn" data-cursor="BAG">
+          <span data-i18n="bag">Bag</span> <span class="bag-badge" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="kicker">VLONA.UE &mdash; DUBAI</span>
+      <button id="closeMenuBtn" style="font-size:1.8rem;">&times;</button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#slider" onclick="closeMenu()"><span data-i18n="navLookbook">Lookbook Slider</span> <span>&rarr;</span></a></li>
+      <li><a href="#collection" onclick="closeMenu()"><span data-i18n="navCollection">Couture Edit</span> <span>&rarr;</span></a></li>
+      <li><a href="#reels" onclick="closeMenu()"><span data-i18n="navReels">@vloza.ae Reels</span> <span>&rarr;</span></a></li>
+      <li><a href="#concierge" onclick="closeMenu()"><span data-i18n="navConcierge">UAE Concierge</span> <span>&rarr;</span></a></li>
+    </ul>
+    <div style="border-top:1px solid var(--hairline); padding-top:1rem; display:flex; justify-content:space-between;">
+      <a href="https://www.instagram.com/vloza.ae" target="_blank" rel="noopener" class="kicker">@vloza.ae &nearr;</a>
+      <span style="font-size:0.75rem; color:var(--text-muted);">UAE Dirham (AED)</span>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1765229292033-ea9f376cc164?auto=format&fit=crop&w=1400&q=85" alt="VLONA.UE UAE Couture" />
+    </div>
+    <div class="hero-scrim"></div>
+
+    <div class="container hero-content">
+      <div>
+        <span class="kicker" style="display:block; margin-bottom:1rem;" data-i18n="heroKicker">
+          United Arab Emirates &mdash; Royal Modest Couture
+        </span>
+        <h1 class="hero-title" data-i18n="heroTitle">
+          <span class="line-mask"><span>Emirati <em>Grace</em>,</span></span>
+          <span class="line-mask"><span>Tailored in Lace</span></span>
+          <span class="line-mask"><span>&amp; Quiet Majesty</span></span>
+        </h1>
+      </div>
+
+      <div class="hero-aside">
+        <p style="color:var(--text-muted); font-size:0.94rem; line-height:1.8;" data-i18n="heroDesc">
+          Exclusively curated modest couture for the UAE &mdash; Guipure lace sets, sheer-lace black abayas, pearl-trimmed robes, and gilded kaftans.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+          <a href="#collection" class="btn-gold" data-cursor="SHOP" data-i18n="heroCta">Explore Collection &rarr;</a>
+          <a href="https://www.instagram.com/vloza.ae" target="_blank" rel="noopener" class="btn-outline" data-cursor="IG">@vloza.ae</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Marquee Slider -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <div class="marquee-item">Hand-Appliqu&eacute;d Guipure Lace <i></i></div>
+      <div class="marquee-item">Dubai &amp; Abu Dhabi Atelier <i></i></div>
+      <div class="marquee-item">Emirati Abaya Lengths 52&ndash;60 <i></i></div>
+      <div class="marquee-item">Matching Shayla Included <i></i></div>
+      <div class="marquee-item">Limited Numbered Drops <i></i></div>
+      <div class="marquee-item">Hand-Appliqu&eacute;d Guipure Lace <i></i></div>
+      <div class="marquee-item">Dubai &amp; Abu Dhabi Atelier <i></i></div>
+      <div class="marquee-item">Emirati Abaya Lengths 52&ndash;60 <i></i></div>
+      <div class="marquee-item">Matching Shayla Included <i></i></div>
+      <div class="marquee-item">Limited Numbered Drops <i></i></div>
+    </div>
+  </div>
+
+  <!-- Featured Campaign Lookbook Slider -->
+  <section class="section-pad" id="slider">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker" data-i18n="sliderKicker">Featured Campaign Slider</span>
+          <h2 class="section-title" data-i18n="sliderTitle">The Emerald &amp; <em>Palais</em> Chapters</h2>
+        </div>
+        <p style="color:var(--text-muted); max-width:36ch; font-size:0.88rem;" data-i18n="sliderSub">
+          Swipe or step through our four signature couture moods inspired by Dubai salons and gilded evening receptions.
+        </p>
+      </div>
+
+      <div class="campaign-slider reveal">
+        <div class="slides-wrapper" id="slidesWrapper"></div>
+
+        <div class="slider-controls">
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-arrow" id="prevSlide" aria-label="Previous slide">&larr;</button>
+          <button class="slider-arrow" id="nextSlide" aria-label="Next slide">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated 8-Item Couture Collection (Strictly Aligned Cards) -->
+  <section class="section-pad" id="collection" style="padding-top:1rem;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker" data-i18n="catKicker">UAE Couture Edit &mdash; 08 Pieces</span>
+          <h2 class="section-title" data-i18n="catTitle">The VLONA.UE <em>Collection</em></h2>
+        </div>
+        <p style="color:var(--text-muted); max-width:40ch; font-size:0.86rem;" data-i18n="catNote">
+          Select your preferred Emirati abaya length (52&ndash;60) or size. Tap "Swap Photo" on any frame anytime to preview your own gallery image.
+        </p>
+      </div>
+
+      <div class="filter-row reveal">
+        <div class="filter-pills" id="filterRow">
+          <button class="filter-pill active" data-cat="all" data-i18n="fAll">All Pieces (08)</button>
+          <button class="filter-pill" data-cat="abaya" data-i18n="fAbaya">Signature Abayas</button>
+          <button class="filter-pill" data-cat="sets" data-i18n="fSets">Two-Piece Lace Sets</button>
+          <button class="filter-pill" data-cat="evening" data-i18n="fEvening">Palais Evening</button>
+        </div>
+
+        <select class="sort-select" id="sortSelect" aria-label="Sort">
+          <option value="featured">Sort: Atelier Featured</option>
+          <option value="asc">AED: Low to High</option>
+          <option value="desc">AED: High to Low</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- @vloza.ae Reels Showcase -->
+  <section class="section-pad lookbook-band" id="reels">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">@vloza.ae &mdash; Motion Lookbook</span>
+          <h2 class="section-title" data-i18n="reelsTitle">Captured in <em>Motion</em></h2>
+        </div>
+        <a href="https://www.instagram.com/vloza.ae" target="_blank" rel="noopener" class="btn-outline" data-cursor="OPEN">
+          Follow @vloza.ae &nearr;
+        </a>
+      </div>
+
+      <div class="reels-grid" id="reelsGrid"></div>
+    </div>
+  </section>
+
+  <!-- UAE Concierge -->
+  <section class="section-pad" id="concierge">
+    <div class="container reveal" style="max-width:740px; text-align:center;">
+      <span class="kicker" data-i18n="concKicker">Dubai &amp; Abu Dhabi Clienteling</span>
+      <h2 class="section-title" style="margin:0.8rem 0;" data-i18n="concTitle">
+        Bespoke Length &amp; <em>WhatsApp</em> Styling
+      </h2>
+      <p style="color:var(--text-muted); font-size:0.94rem; margin-bottom:2rem;" data-i18n="concDesc">
+        Need custom abaya length adjustments, urgent courier delivery for an evening majlis, or private viewing in Dubai? Message our stylists directly.
+      </p>
+      <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:1rem;">
+        <button class="btn-gold" onclick="openWhatsAppDirect()" data-cursor="CHAT" data-i18n="concBtn">
+          Chat With UAE Stylist &rarr;
+        </button>
+        <button class="btn-outline" onclick="clearSavedPhotos()" style="font-size:0.65rem;">
+          Reset Swapped Photos
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="kicker">VLONA.UE Atelier</span>
+          <p style="color:var(--text-muted); font-size:0.86rem; margin-top:0.8rem; line-height:1.8;">
+            Dubai &amp; Abu Dhabi, United Arab Emirates<br />
+            Complimentary Matching Shayla &amp; Signature Box
+          </p>
+        </div>
+        <div>
+          <span class="kicker">Emirates Coverage</span>
+          <ul style="list-style:none; margin-top:0.8rem; color:var(--text-muted); font-size:0.84rem; display:flex; flex-direction:column; gap:0.4rem;">
+            <li>Dubai &amp; Abu Dhabi</li>
+            <li>Sharjah, Ajman &amp; Al Ain</li>
+            <li>RAK, Fujairah &amp; UAQ</li>
+          </ul>
+        </div>
+        <div>
+          <span class="kicker">Connect</span>
+          <ul style="list-style:none; margin-top:0.8rem; color:var(--text-muted); font-size:0.84rem; display:flex; flex-direction:column; gap:0.4rem;">
+            <li><a href="https://www.instagram.com/vloza.ae" target="_blank" rel="noopener">Instagram: @vloza.ae</a></li>
+            <li>Currency: UAE Dirham (AED)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-mark">VLONA.UE</div>
+      <div style="text-align:center; font-size:0.72rem; color:var(--text-muted); border-top:1px solid var(--hairline); padding-top:1.2rem;">
+        &copy; 2026 VLONA.UE &mdash; UNITED ARAB EMIRATES
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Dock -->
+  <div class="mobile-dock">
+    <a href="#collection" class="btn-outline" style="min-height:42px; padding:0.4rem; font-size:0.64rem;" data-i18n="shopDock">Collection</a>
+    <button class="btn-outline" onclick="openWhatsAppDirect()" style="min-height:42px; padding:0.4rem; font-size:0.64rem;">UAE WhatsApp</button>
+    <button class="btn-gold" id="mobileBagBtn" style="min-height:42px; padding:0.4rem 0.9rem; font-size:0.64rem;">
+      Bag (<span id="mobileBagCount">0</span>)
+    </button>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Bag Drawer -->
+  <aside class="bag-drawer" id="bagDrawer">
+    <div style="padding:1.3rem 1.5rem; border-bottom:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="font-family:var(--font-serif); font-size:1.65rem; font-weight:400;" data-i18n="bagTitle">Your UAE Bag</h3>
+      <button id="closeBagBtn" style="font-size:1.6rem;">&times;</button>
+    </div>
+
+    <div id="bagItems" style="flex:1; overflow-y:auto; padding:1.3rem 1.5rem; display:flex; flex-direction:column; gap:1rem;"></div>
+
+    <div style="padding:1.3rem 1.5rem; border-top:1px solid var(--hairline); background:#040c08;">
+      <label class="kicker" style="display:block; margin-bottom:0.45rem;" data-i18n="selectEmirate">Delivery Emirate</label>
+      <select id="emirateSelect" style="width:100%; background:#081c14; color:var(--text-ivory); border:1px solid var(--hairline); padding:0.65rem; margin-bottom:1rem; font-size:0.84rem;">
+        <option value="Dubai">Dubai</option>
+        <option value="Abu Dhabi">Abu Dhabi</option>
+        <option value="Sharjah">Sharjah</option>
+        <option value="Al Ain">Al Ain</option>
+        <option value="Ajman">Ajman</option>
+        <option value="Ras Al Khaimah">Ras Al Khaimah</option>
+        <option value="Fujairah">Fujairah</option>
+        <option value="Umm Al Quwain">Umm Al Quwain</option>
+      </select>
+
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
+        <span class="kicker" style="color:var(--text-ivory);">Subtotal</span>
+        <span id="bagSubtotal" style="font-family:var(--font-mono); font-size:1.05rem; color:var(--gold-bright);">AED 0</span>
+      </div>
+      <button class="btn-gold" id="checkoutBtn" style="width:100%;" data-i18n="orderWa">
+        Confirm Order via UAE WhatsApp &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="qv-modal" id="qvModal">
+    <div class="media-frame" style="aspect-ratio:3/4;">
+      <img id="qvImg" src="" alt="" />
+    </div>
+    <div style="padding:1.8rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.2rem;">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="kicker" id="qvSku"></span>
+          <button id="closeQvBtn" style="font-size:1.7rem;">&times;</button>
+        </div>
+        <h3 id="qvTitle" style="font-family:var(--font-serif); font-size:2rem; font-weight:300; margin:0.4rem 0;"></h3>
+        <div id="qvPrice" style="font-family:var(--font-mono); font-size:1rem; color:var(--gold-bright); margin-bottom:0.8rem;"></div>
+        <p id="qvDesc" style="color:var(--text-muted); font-size:0.88rem; line-height:1.75;"></p>
+        <div style="margin-top:1.2rem;">
+          <span class="kicker" style="display:block; margin-bottom:0.5rem;">Abaya Length / Size</span>
+          <div class="size-pills" id="qvSizes"></div>
+        </div>
+      </div>
+      <button class="btn-gold" id="qvAddBtn" style="width:100%;">Add To UAE Bag</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    /**
+     * =========================================================================
+     * MATCHING MODEST COUTURE / ABAYA IMAGES (Ready now + 1-tap photo swap!)
+     * =========================================================================
+     */
+    const PRODUCTS = [
+      {
+        id: 1,
+        slotKey: "look-1",
+        sku: "VL-01",
+        name: "Al-Qasr Espresso Guipure Set",
+        nameAr: "طقم القصر بني بدانتيل جيبور",
+        subtitle: "Collared button shirt & sweeping floral lace maxi skirt",
+        category: "sets",
+        badge: "Emerald Salon",
+        fabric: "Crepe & Guipure Lace",
+        priceAED: 890,
+        sizes: ["S", "M", "L", "XL"],
+        src: "https://images.unsplash.com/photo-1784854491938-02f3c181cc87?auto=format&fit=crop&w=1000&q=85",
+        altSrc: "https://images.unsplash.com/photo-1704775986112-281c826c3ebd?auto=format&fit=crop&w=1000&q=85",
+        desc: "Chocolate-espresso collared button shirt and floor-length skirt finished with scalloped floral guipure lace across collar, bodice, and hem."
+      },
+      {
+        id: 2,
+        slotKey: "look-2",
+        sku: "VL-02",
+        name: "Majlis Noir Sheer-Lace Abaya",
+        nameAr: "عباية مجلس أسود بأكمام دانتيل",
+        subtitle: "Vertical seamed abaya with translucent floral lace cuffs",
+        category: "abaya",
+        badge: "Dubai Bestseller",
+        fabric: "Korean Nida & Lace",
+        priceAED: 960,
+        sizes: ["52", "54", "56", "58"],
+        src: "https://images.unsplash.com/photo-1772474587292-08b3e8932acd?auto=format&fit=crop&w=1000&q=85",
+        altSrc: "https://images.unsplash.com/photo-1772474500365-c2c520545f44?auto=format&fit=crop&w=1000&q=85",
+        desc: "Jet-black modest abaya tailored with vertical tonal seams, translucent floral lace cuffs, and delicate side-slit lace panels. Includes matching shayla."
+      },
+      {
+        id: 3,
+        slotKey: "look-3",
+        sku: "VL-03",
+        name: "Ivory & Plum Contrast Bisht Abaya",
+        nameAr: "عباية عاجي بتطريز عنابي",
+        subtitle: "Crisp ivory open abaya with plum piping & beaded sleeves",
+        category: "abaya",
+        badge: "Limited Run",
+        fabric: "Matte Silk Crepe",
+        priceAED: 1050,
+        sizes: ["52", "54", "56", "58"],
+        src: "https://images.unsplash.com/photo-1677108122237-0a780c03689d?auto=format&fit=crop&w=1000&q=85",
+        altSrc: "https://images.unsplash.com/photo-1672066146794-7afd185c6d3d?auto=format&fit=crop&w=1000&q=85",
+        desc: "Crisp ivory open abaya outlined in deep plum contrast piping with beaded sheer aubergine inner sleeves and draped hood."
+      },
+      {
+        id: 4,
+        slotKey: "look-4",
+        sku: "VL-04",
+        name: "Cacao Atelier Lace-Cuff Abaya",
+        nameAr: "عباية كاكاو بأكمام دانتيل فاخرة",
+        subtitle: "Espresso crepe abaya with camel seams & scalloped lace",
+        category: "abaya",
+        badge: "Salon Classic",
+        fabric: "Fluid Crepe & Guipure",
+        priceAED: 920,
+        sizes: ["52", "54", "56", "58"],
+        src: "https://images.unsplash.com/photo-1704775986112-281c826c3ebd?auto=format&fit=crop&w=1000&q=85",
+        altSrc: "https://images.unsplash.com/photo-1784854491938-02f3c181cc87?auto=format&fit=crop&w=1000&q=85",
+        desc: "Warm cocoa-brown couture abaya detailed with fine camel contrast piping along the seams and scalloped guipure lace cuffs."
+      },
+      {
+        id: 5,
+        slotKey: "look-7",
+        sku: "VL-05",
+        name: "Sahara Cream & Taupe Hooded Set",
+        nameAr: "طقم صحارى كريمي وتوب بدانتيل",
+        subtitle: "Ivory hooded cloak over taupe lace-hem slip dress",
+        category: "evening",
+        badge: "Dubai Exclusive",
+        fabric: "Silk Crepe & Tulle",
+        priceAED: 1290,
+        sizes: ["52", "54", "56", "58"],
+        src: "https://images.unsplash.com/photo-1784854492442-3e59ae48ce8a?auto=format&fit=crop&w=1000&q=85",
+        altSrc: "https://images.unsplash.com/photo-1677108122237-0a780c03689d?auto=format&fit=crop&w=1000&q=85",
+        desc: "Two-piece chandelier pairing: ivory hooded cloak with taupe piping layered over a warm taupe lace-hem slip dress."
+      },
+      {
+        id: 6,
+        slotKey: "look-6",
+        sku: "VL-06",
+        name: "Chandelier Champagne Lace Set",
+        nameAr: "طقم شامبين بدانتيل السهرة",
+        subtitle: "Warm champagne tunic & ankle-skimming floral lace skirt",
+        category: "sets",
+        badge: "Evening Co-ord",
+        fabric: "Silk Satin & Lace",
+        priceAED: 980,
+        sizes: ["S", "M", "L", "XL"],
+        src: "https://images.unsplash.com/photo-1784854492340-95d803e54104?auto=format&fit=crop&w=1000&q=85",
+        altSrc: "https://images.unsplash.com/photo-1784854492442-3e59ae48ce8a?auto=format&fit=crop&w=1000&q=85",
+        desc: "Warm champagne short-sleeve tunic and matching flowing skirt adorned with tonal floral lace embroidery at both hems."
+      },
+      {
+        id: 7,
+        slotKey: "look-8",
+        sku: "VL-07",
+        name: "Amethyst Pearl-Trimmed Abaya",
+        nameAr: "عباية بنفسجي ملكي بحواف اللؤلؤ",
+        subtitle: "Royal plum cape abaya edged in hand-strung ivory pearls",
+        category: "abaya",
+        badge: "Pearl Edition",
+        fabric: "Georgette & Pearls",
+        priceAED: 1140,
+        sizes: ["52", "54", "56", "58"],
+        src: "https://images.unsplash.com/photo-1772474528936-4f1187eb1611?auto=format&fit=crop&w=1000&q=85",
+        altSrc: "https://images.unsplash.com/photo-1752794966299-1fd0ccade152?auto=format&fit=crop&w=1000&q=85",
+        desc: "Regal plum cape-sleeve abaya and inner dress edged continuously from hood to hem in hand-strung ivory pearls."
+      },
+      {
+        id: 8,
+        slotKey: "look-9",
+        sku: "VL-08",
+        name: "Palais Terracotta Lace Kaftan",
+        nameAr: "قفطان قصر تيراكوتا بدانتيل فاخر",
+        subtitle: "Burnt rust couture kaftan with scalloped lace shayla",
+        category: "evening",
+        badge: "Haute Couture",
+        fabric: "Italian Silk & Lace",
+        priceAED: 1450,
+        sizes: ["52", "54", "56", "58"],
+        src: "https://images.unsplash.com/photo-1765229292033-ea9f376cc164?auto=format&fit=crop&w=1000&q=85",
+        altSrc: "https://images.unsplash.com/photo-1758817730402-b0ea18d9e607?auto=format&fit=crop&w=1000&q=85",
+        desc: "Rich terracotta modest evening kaftan lavishly trimmed with scalloped floral lace and an heirloom lace-bordered shayla."
+      }
+    ];
+
+    const CAMPAIGN_SLIDES = [
+      {
+        kicker: "Chapter I — The Emerald Salon",
+        title: "Espresso Lace &amp; Midnight Nida",
+        desc: "Structured silhouettes tailored in chocolate brown and deep obsidian black, detailed with French Guipure and translucent Chantilly lace cuffs.",
+        img: "https://images.unsplash.com/photo-1772474587292-08b3e8932acd?auto=format&fit=crop&w=1200&q=85",
+        cat: "abaya"
+      },
+      {
+        kicker: "Chapter II — Chandelier Soirée",
+        title: "Champagne Silk &amp; Cream Cloaks",
+        desc: "Luminous champagne co-ords and hooded ivory bisht abayas engineered for golden-hour majlis gatherings and evening receptions.",
+        img: "https://images.unsplash.com/photo-1784854492442-3e59ae48ce8a?auto=format&fit=crop&w=1200&q=85",
+        cat: "sets"
+      },
+      {
+        kicker: "Chapter III — Pearl &amp; Palais Heritage",
+        title: "Hand-Strung Pearls &amp; Scalloped Lace",
+        desc: "Statement evening kaftans and cape abayas bordered continuously with micro-pearls and heirloom floral lacework.",
+        img: "https://images.unsplash.com/photo-1765229292033-ea9f376cc164?auto=format&fit=crop&w=1200&q=85",
+        cat: "evening"
+      }
+    ];
+
+    const REELS_DATA = [
+      { title: "Emerald Salon", tag: "REEL 01", sub: "Espresso Guipure Lace", img: "https://images.unsplash.com/photo-1784854491938-02f3c181cc87?auto=format&fit=crop&w=800&q=85" },
+      { title: "Noir Lace Cuffs", tag: "REEL 02", sub: "Dubai Evening Abaya", img: "https://images.unsplash.com/photo-1772474500365-c2c520545f44?auto=format&fit=crop&w=800&q=85" },
+      { title: "Dubai Street Edit", tag: "REEL 03", sub: "Modern Emirati Silhouette", img: "https://images.unsplash.com/photo-1758817730402-b0ea18d9e607?auto=format&fit=crop&w=800&q=85" },
+      { title: "Palais Terracotta", tag: "REEL 04", sub: "Scalloped Lace Kaftan", img: "https://images.unsplash.com/photo-1765229292033-ea9f376cc164?auto=format&fit=crop&w=800&q=85" }
+    ];
+
+    const I18N = {
+      en: {
+        menu: "Menu", navCollection: "Collection", navLookbook: "Lookbook", navReels: "Reels", navConcierge: "Concierge",
+        brandSub: "DUBAI ATELIER", bag: "Bag",
+        heroKicker: "United Arab Emirates — Royal Modest Couture",
+        heroTitle: `<span class="line-mask"><span>Emirati <em>Grace</em>,</span></span><span class="line-mask"><span>Tailored in Lace</span></span><span class="line-mask"><span>&amp; Quiet Majesty</span></span>`,
+        heroDesc: "Exclusively curated modest couture for the UAE — Guipure lace sets, sheer-lace black abayas, pearl-trimmed robes, and gilded kaftans.",
+        heroCta: "Explore Collection →",
+        sliderKicker: "Featured Campaign Slider", sliderTitle: "The Emerald &amp; <em>Palais</em> Chapters",
+        sliderSub: "Swipe or step through our signature couture moods inspired by Dubai salons and gilded evening receptions.",
+        catKicker: "UAE Couture Edit — 08 Pieces", catTitle: "The VLONA.UE <em>Collection</em>",
+        catNote: `Select your preferred Emirati abaya length (52–58) or size. Tap "Swap Photo" on any frame anytime to preview your own gallery image.`,
+        fAll: "All Pieces (08)", fAbaya: "Signature Abayas", fSets: "Two-Piece Lace Sets", fEvening: "Palais Evening",
+        reelsTitle: "Captured in <em>Motion</em>",
+        concKicker: "Dubai & Abu Dhabi Clienteling", concTitle: "Bespoke Length &amp; <em>WhatsApp</em> Styling",
+        concDesc: "Need custom abaya length adjustments, urgent courier delivery for an evening majlis, or private viewing in Dubai? Message our stylists directly.",
+        concBtn: "Chat With UAE Stylist →", shopDock: "Collection", bagTitle: "Your UAE Bag",
+        selectEmirate: "Delivery Emirate", orderWa: "Confirm Order via UAE WhatsApp →"
+      },
+      ar: {
+        menu: "القائمة", navCollection: "التشكيلة", navLookbook: "الإطلالات", navReels: "فيديو", navConcierge: "خدمة العملاء",
+        brandSub: "دار دبي", bag: "الحقيبة",
+        heroKicker: "الإمارات العربية المتحدة — أزياء محتشمة فاخرة",
+        heroTitle: `<span class="line-mask"><span>أناقة <em>إماراتية</em></span></span><span class="line-mask"><span>مصممة بالدانتيل</span></span><span class="line-mask"><span>والفخامة الهادئة</span></span>`,
+        heroDesc: "تصاميم محتشمة فاخرة للإمارات — أطقم الدانتيل والعبايات الملكية والقفاطين المطرزة باللؤلؤ.",
+        heroCta: "استكشفي التشكيلة ←",
+        sliderKicker: "عرض الحملة الحصرية", sliderTitle: "فصول <em>الزمرد</em> والقصر",
+        sliderSub: "تصفحي أجواء الدار المستوحاة من مجالس دبي الفاخرة وأمسيات القصور.",
+        catKicker: "تشكيلة الإمارات — ٨ قطع حصرية", catTitle: "تشكيلة <em>VLONA.UE</em>",
+        catNote: "اختاري طول العباية الإماراتي (٥٢–٥٨) أو المقاس المناسب. يمكنكِ استبدال أي صورة من هاتفكِ بلمسة واحدة.",
+        fAll: "جميع القطع (٨)", fAbaya: "عبايات فاخرة", fSets: "أطقم قطعتين", fEvening: "فساتين وقفاطين",
+        reelsTitle: "إطلالات <em>متحركة</em>",
+        concKicker: "خدمة كبار الشخصيات — دبي وأبوظبي", concTitle: "تفصيل خاص واستشارة <em>واتساب</em>",
+        concDesc: "هل تحتاجين لتعديل الطول أو استشارة خاصة في دبي؟ تواصلي مع فريق التصميم مباشرة.",
+        concBtn: "تواصلي عبر واتساب الإمارات ←", shopDock: "التشكيلة", bagTitle: "حقيبة التسوق",
+        selectEmirate: "الإمارة للتوصيل", orderWa: "تأكيد الطلب عبر واتساب الإمارات ←"
+      }
+    };
+
+    let lang = "en";
+    let category = "all";
+    let sortBy = "featured";
+    let slideIndex = 0;
+    let cart = [];
+    let wishlist = new Set();
+    let activeQv = null;
+    let activeQvSize = "";
+    let pendingUploadSlot = null;
+
+    /* ==========================================================================
+       PHOTO OVERRIDE (Local Phone Upload Option)
+       ========================================================================== */
+    function getSavedPhoto(slotKey) {
+      try { return localStorage.getItem("vlona_img_" + slotKey); } catch { return null; }
+    }
+
+    function triggerPhotoUpload(slotKey, ev) {
+      if (ev) ev.stopPropagation();
+      pendingUploadSlot = slotKey;
+      document.getElementById("photoUploader").click();
+    }
+
+    document.getElementById("photoUploader").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file || !pendingUploadSlot) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 780;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          try {
+            localStorage.setItem("vlona_img_" + pendingUploadSlot, canvas.toDataURL("image/jpeg", 0.82));
+            showToast("Photo updated");
+          } catch {
+            showToast("Storage full — reset old photos first");
+          }
+          renderProducts();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    function clearSavedPhotos() {
+      Object.keys(localStorage).forEach(k => { if (k.startsWith("vlona_img_")) localStorage.removeItem(k); });
+      renderProducts();
+      showToast("Default couture photos restored");
+    }
+
+    /* ==========================================================================
+       CAMPAIGN SLIDER LOGIC
+       ========================================================================== */
+    function renderSlider() {
+      const wrapper = document.getElementById("slidesWrapper");
+      const dots = document.getElementById("sliderDots");
+
+      wrapper.innerHTML = CAMPAIGN_SLIDES.map((s, idx) => `
+        <div class="campaign-slide ${idx === slideIndex ? 'active' : ''}">
+          <div class="slide-visual">
+            <img src="${s.img}" alt="${s.title}" />
+          </div>
+          <div class="slide-copy">
+            <span class="kicker">${s.kicker}</span>
+            <h3 style="font-family:var(--font-serif); font-size:clamp(1.9rem, 3.4vw, 2.9rem); font-weight:300; line-height:1.1;">${s.title}</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; line-height:1.8; max-width:42ch;">${s.desc}</p>
+            <div>
+              <button class="btn-gold" onclick="jumpToCategory('${s.cat}')">Filter This Chapter &rarr;</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = CAMPAIGN_SLIDES.map((_, idx) => `
+        <button class="s-dot ${idx === slideIndex ? 'active' : ''}" onclick="goSlide(${idx})" aria-label="Slide ${idx + 1}"></button>
+      `).join("");
+
+      updateSlidePosition();
+    }
+
+    function updateSlidePosition() {
+      const wrapper = document.getElementById("slidesWrapper");
+      const dirFactor = lang === "ar" ? 1 : -1;
+      wrapper.style.transform = `translateX(${dirFactor * slideIndex * 100}%)`;
+      document.querySelectorAll(".campaign-slide").forEach((el, i) => el.classList.toggle("active", i === slideIndex));
+      document.querySelectorAll(".s-dot").forEach((el, i) => el.classList.toggle("active", i === slideIndex));
+    }
+
+    function goSlide(idx) {
+      slideIndex = (idx + CAMPAIGN_SLIDES.length) % CAMPAIGN_SLIDES.length;
+      updateSlidePosition();
+    }
+
+    function jumpToCategory(cat) {
+      category = cat;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      renderProducts();
+      document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("prevSlide").addEventListener("click", () => goSlide(slideIndex - 1));
+    document.getElementById("nextSlide").addEventListener("click", () => goSlide(slideIndex + 1));
+    setInterval(() => goSlide(slideIndex + 1), 6500);
+
+    /* ==========================================================================
+       RENDER PRODUCTS (Strictly Aligned)
+       ========================================================================== */
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      let items = PRODUCTS.filter(p => category === "all" || p.category === category);
+      if (sortBy === "asc") items.sort((a, b) => a.priceAED - b.priceAED);
+      if (sortBy === "desc") items.sort((a, b) => b.priceAED - a.priceAED);
+
+      grid.innerHTML = items.map((p, idx) => {
+        const primarySrc = getSavedPhoto(p.slotKey) || p.src;
+        const title = lang === "ar" ? p.nameAr : p.name;
+        const tabby = Math.round(p.priceAED / 4);
+
+        return `
+        <article class="product-card reveal in" style="transition-delay:${idx * 45}ms">
+          <div class="media-frame" data-cursor="VIEW" onclick="openQuickView(${p.id})">
+            <img class="main-img" src="${primarySrc}" alt="${title}" loading="lazy" />
+            <img class="alt-img" src="${p.altSrc}" alt="${title} detail" loading="lazy" />
+
+            <div class="card-badges">
+              <span class="badge-pill">${p.badge}</span>
+              <button class="wish-btn ${wishlist.has(p.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleWish(${p.id})" aria-label="Wishlist">
+                ${wishlist.has(p.id) ? '♥' : '♡'}
+              </button>
+            </div>
+
+            <button class="swap-chip" onclick="triggerPhotoUpload('${p.slotKey}', event)">Swap Photo</button>
+          </div>
+
+          <div class="card-body">
+            <div>
+              <div class="card-meta-line">
+                <span class="meta-sku">${p.sku}</span>
+                <span class="meta-fabric">${p.fabric}</span>
+              </div>
+              <h3 class="card-title">${title}</h3>
+              <p class="card-subtitle">${p.subtitle}</p>
+            </div>
+
+            <div class="card-bottom">
+              <div class="price-block">
+                <span class="aed-price">AED ${p.priceAED.toLocaleString()}</span>
+                <span class="tabby-note">4 &times; AED ${tabby} Tabby</span>
+              </div>
+
+              <div class="size-row">
+                <span class="size-label">${lang === "ar" ? "المقاس" : "Size / Length"}</span>
+                <div class="size-pills">
+                  ${p.sizes.map((sz, i) => `
+                    <button class="sz-btn ${i === 1 ? 'selected' : ''}" onclick="pickSize(this)">${sz}</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button class="btn-add" onclick="addFromCard(${p.id}, this)">${lang === "ar" ? "أضيفي للحقيبة" : "Add To Bag"}</button>
+                <button class="btn-detail" onclick="openQuickView(${p.id})">${lang === "ar" ? "التفاصيل" : "Details"}</button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      bindCursor();
+    }
+
+    function renderReels() {
+      const rg = document.getElementById("reelsGrid");
+      rg.innerHTML = REELS_DATA.map(r => `
+        <a href="https://www.instagram.com/vloza.ae" target="_blank" rel="noopener" class="reel-card reveal" data-cursor="PLAY">
+          <img src="${r.img}" alt="${r.title}" loading="lazy" />
+          <div class="reel-overlay">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge-pill">${r.tag}</span>
+              <span class="play-pill">&#9654;</span>
+            </div>
+            <div>
+              <h4 style="font-family:var(--font-serif); font-size:1.35rem; font-weight:400;">${r.title}</h4>
+              <p style="font-size:0.74rem; color:var(--text-muted);">${r.sub}</p>
+            </div>
+          </div>
+        </a>
+      `).join("");
+      bindCursor();
+    }
+
+    function pickSize(btn) {
+      btn.parentElement.querySelectorAll(".sz-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function addFromCard(id, btn) {
+      const card = btn.closest(".product-card");
+      const sz = card.querySelector(".sz-btn.selected")?.textContent || "54";
+      addToCart(id, sz);
+    }
+
+    function toggleWish(id) {
+      if (wishlist.has(id)) wishlist.delete(id);
+      else wishlist.add(id);
+      renderProducts();
+    }
+
+    /* ==========================================================================
+       BAG & QUICK VIEW
+       ========================================================================== */
+    const backdrop = document.getElementById("backdrop");
+    const bagDrawer = document.getElementById("bagDrawer");
+    const qvModal = document.getElementById("qvModal");
+
+    function addToCart(id, size) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const found = cart.find(c => c.id === id && c.size === size);
+      if (found) found.qty += 1;
+      else cart.push({ ...p, size, qty: 1 });
+      renderBag();
+      openBag();
+      showToast(`${p.name} (${size}) added`);
+    }
+
+    function updateQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderBag();
+    }
+
+    function renderBag() {
+      const list = document.getElementById("bagItems");
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.priceAED * i.qty, 0);
+      document.getElementById("bagCount").textContent = count;
+      document.getElementById("mobileBagCount").textContent = count;
+      document.getElementById("bagSubtotal").textContent = "AED " + total.toLocaleString();
+
+      if (!cart.length) {
+        list.innerHTML = `<p style="text-align:center; padding:3rem 1rem; color:var(--text-muted);">${lang === "ar" ? "حقيبة التسوق فارغة" : "Your UAE bag is empty."}</p>`;
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div style="display:grid; grid-template-columns:68px 1fr; gap:0.9rem; padding-bottom:1rem; border-bottom:1px solid var(--hairline);">
+          <div style="aspect-ratio:3/4; background:var(--bg-emerald); border:1px solid var(--hairline); overflow:hidden;">
+            <img src="${getSavedPhoto(item.slotKey) || item.src}" alt="${item.name}" />
+          </div>
+          <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="display:flex; justify-content:space-between;">
+              <div>
+                <h4 style="font-family:var(--font-serif); font-size:1.1rem; font-weight:400;">${lang === "ar" ? item.nameAr : item.name}</h4>
+                <span class="kicker" style="font-size:0.56rem;">Size: ${item.size}</span>
+              </div>
+              <button onclick="updateQty(${idx}, -99)" style="color:var(--text-muted); font-size:1.1rem;">&times;</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.6rem;">
+              <div style="display:inline-flex; border:1px solid var(--hairline);">
+                <button onclick="updateQty(${idx}, -1)" style="padding:0.2rem 0.6rem;">-</button>
+                <span style="padding:0.2rem 0.5rem; font-family:var(--font-mono); font-size:0.7rem;">${item.qty}</span>
+                <button onclick="updateQty(${idx}, 1)" style="padding:0.2rem 0.6rem;">+</button>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--gold-bright);">AED ${(item.priceAED * item.qty).toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      activeQv = p;
+      activeQvSize = p.sizes[1] || p.sizes[0];
+      document.getElementById("qvImg").src = getSavedPhoto(p.slotKey) || p.src;
+      document.getElementById("qvSku").textContent = p.sku + " • " + p.fabric;
+      document.getElementById("qvTitle").textContent = lang === "ar" ? p.nameAr : p.name;
+      document.getElementById("qvPrice").textContent = "AED " + p.priceAED.toLocaleString();
+      document.getElementById("qvDesc").textContent = p.desc;
+
+      document.getElementById("qvSizes").innerHTML = p.sizes.map(sz => `
+        <button class="sz-btn ${sz === activeQvSize ? 'selected' : ''}" onclick="setQvSize('${sz}', this)">${sz}</button>
+      `).join("");
+
+      backdrop.classList.add("open");
+      qvModal.classList.add("open");
+    }
+
+    function setQvSize(sz, btn) {
+      activeQvSize = sz;
+      btn.parentElement.querySelectorAll(".sz-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function openBag() { qvModal.classList.remove("open"); backdrop.classList.add("open"); bagDrawer.classList.add("open"); }
+    function closeAll() { backdrop.classList.remove("open"); bagDrawer.classList.remove("open"); qvModal.classList.remove("open"); }
+    function closeMenu() { document.getElementById("mobileDrawer").classList.remove("open"); }
+
+    document.getElementById("openMenuBtn").addEventListener("click", () => document.getElementById("mobileDrawer").classList.add("open"));
+    document.getElementById("closeMenuBtn").addEventListener("click", closeMenu);
+    document.getElementById("openBagBtn").addEventListener("click", openBag);
+    document.getElementById("mobileBagBtn").addEventListener("click", openBag);
+    document.getElementById("closeBagBtn").addEventListener("click", closeAll);
+    document.getElementById("closeQvBtn").addEventListener("click", closeAll);
+    backdrop.addEventListener("click", closeAll);
+    document.getElementById("qvAddBtn").addEventListener("click", () => { if (activeQv) addToCart(activeQv.id, activeQvSize); });
+
+    document.getElementById("filterRow").addEventListener("click", e => {
+      if (!e.target.classList.contains("filter-pill")) return;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      category = e.target.dataset.cat;
+      renderProducts();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggleBtn").textContent = lang === "en" ? "العربية" : "EN";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+      renderProducts();
+      renderBag();
+      updateSlidePosition();
+    });
+
+    function openWhatsAppDirect() {
+      showToast("Add your +971 WhatsApp number in code");
+    }
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) return showToast("Please select a piece first");
+      showToast("Ready for UAE WhatsApp Checkout");
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    function initReveal() {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("in"); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    }
+
+    function initCursor() {
+      const dot = document.getElementById("cursorDot");
+      const ring = document.getElementById("cursorRing");
+      let mx = 0, my = 0, rx = 0, ry = 0;
+      window.addEventListener("mousemove", e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.left = mx + "px"; dot.style.top = my + "px";
+      });
+      (function loop() {
+        rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+        ring.style.left = rx + "px"; ring.style.top = ry + "px";
+        requestAnimationFrame(loop);
+      })();
+      bindCursor();
+    }
+
+    function bindCursor() {
+      const ring = document.getElementById("cursorRing");
+      document.querySelectorAll("[data-cursor]").forEach(el => {
+        el.onmouseenter = () => { ring.classList.add("active"); ring.textContent = el.dataset.cursor; };
+        el.onmouseleave = () => { ring.classList.remove("active"); ring.textContent = ""; };
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const fill = document.getElementById("preloaderFill");
+      const preloader = document.getElementById("preloader");
+      const hero = document.getElementById("hero");
+      let p = 0;
+      const t = setInterval(() => {
+        p += 20;
+        if (p >= 100) {
+          clearInterval(t);
+          fill.style.width = "100%";
+          setTimeout(() => {
+            preloader.classList.add("hide");
+            hero.classList.add("ready");
+          }, 240);
+        } else {
+          fill.style.width = p + "%";
+        }
+      }, 60);
+
+      renderSlider();
+      renderProducts();
+      renderReels();
+      renderBag();
+      initReveal();
+      initCursor();
+    });
+  </script>
+</body>
+</html>
